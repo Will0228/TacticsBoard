@@ -1,4 +1,6 @@
+using Cysharp.Threading.Tasks;
 using InGame.MyTurn.DrawPhase;
+using TacticsBoard.Common;
 using TacticsBoard.InGame.Common;
 using TacticsBoard.InGame.Model;
 using TacticsBoard.InGame.MyTurn;
@@ -21,6 +23,18 @@ namespace TacticsBoard.InGame
         [SerializeField] private HUDView hudView;
         [Header("手札確認")] 
         [SerializeField] private HandCheckScreenView _handCheckView;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            ExecuteAsync().Forget();
+
+            async UniTask ExecuteAsync()
+            {
+                await UniTask.WaitUntil(() => UndisposableLifetimeScope.Instance != null);
+                parentReference.Object = UndisposableLifetimeScope.Instance;
+            }
+        }
         
         protected override void Configure(IContainerBuilder builder)
         {

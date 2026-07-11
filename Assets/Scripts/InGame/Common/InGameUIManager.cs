@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using VContainer;
 using VContainer.Unity;
 
@@ -19,13 +20,13 @@ namespace TacticsBoard.InGame.Common
             _parentScope = resolver.Resolve<LifetimeScope>();
         }
 
-        void IInGameUIManager.OpenDialog(DialogType dialogType)
+        async UniTask IInGameUIManager.OpenDialog(DialogType dialogType)
         {
             var parentScope = _dialogScopes.Count > 0 ? _dialogScopes.Peek() : _parentScope;
             
             using(LifetimeScope.EnqueueParent(parentScope))
             {
-                var instance = _modalFactory.Create(dialogType);
+                var instance = await _modalFactory.Create(dialogType);
                 if (instance == null)
                 {
                     throw new NullReferenceException($"Dialog instance is null. DialogType: {dialogType}");

@@ -2,13 +2,15 @@
     "name": "InGame",
     "rootNamespace": "",
     "references": [
+        "GUID:cb40216d557e57b41a149ff235592c3c",
+        "GUID:12c5ba39464cbca498789f92d7bf6c51",
         "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
         "GUID:0dd8fca826f5a924a8fbf1e5031c2438",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
         "GUID:77221876cc6b8244180b96e320b1bcd4",
-        "GUID:cb40216d557e57b41a149ff235592c3c",
         "GUID:e4617a407bf185249b150e8672891db7",
-        "GUID:12c5ba39464cbca498789f92d7bf6c51",
-        "GUID:2471f5b17661cf747953987a50e0c7d3"
+        "GUID:2471f5b17661cf747953987a50e0c7d3",
+        "GUID:8139ec344a1d7f3439b7b34a796255a1"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
