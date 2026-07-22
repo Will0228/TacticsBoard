@@ -14,9 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _dialogList:
   - DialogType: 1
-    PrefabReference:
-      m_AssetGUID: 3709a54a229d904498a3d6caf541bf92
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
+    AddressableKey: InGame_UsedCardModal

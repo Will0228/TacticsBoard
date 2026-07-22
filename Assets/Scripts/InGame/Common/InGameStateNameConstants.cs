@@ -1,0 +1,8 @@
+namespace TacticsBoard.InGame.Common
+{
+    public static class InGameStateNameConstants
+    {
+        public const string LoadingStateName = "Loading";
+        public const string MyTurnStateName = "MyTurn";
+    }
+}

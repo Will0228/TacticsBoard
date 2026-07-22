@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using TacticsBoard.Common;
 using VContainer;
 using VContainer.Unity;
 
@@ -9,38 +11,41 @@ namespace TacticsBoard.InGame.Common
     {
         private readonly InGameModalFactory _modalFactory;
         private readonly LifetimeScope _parentScope;
-        
-        private readonly Stack<LifetimeScope> _dialogScopes = new();
+        private readonly IAddressableAssetLoader _loader;
+
+        private readonly Stack<LifetimeScope> _dialogs = new();
 
         [Inject]
         public InGameUIManager(IObjectResolver resolver)
         {
             _modalFactory = resolver.Resolve<InGameModalFactory>();
             _parentScope = resolver.Resolve<LifetimeScope>();
+            _loader = resolver.Resolve<IAddressableAssetLoader>();
         }
 
-        void IInGameUIManager.OpenDialog(DialogType dialogType)
+        async UniTask IInGameUIManager.OpenDialog(DialogType dialogType)
         {
-            var parentScope = _dialogScopes.Count > 0 ? _dialogScopes.Peek() : _parentScope;
+            var parentScope = _dialogs.Count > 0 ? _dialogs.Peek() : _parentScope;
             
             using(LifetimeScope.EnqueueParent(parentScope))
             {
-                var instance = _modalFactory.Create(dialogType);
+                var instance = await _modalFactory.Create(dialogType);
                 if (instance == null)
                 {
                     throw new NullReferenceException($"Dialog instance is null. DialogType: {dialogType}");
                 }
                 
-                _dialogScopes.Push(instance);
+                _dialogs.Push(instance);
             }
         }
 
         void IInGameUIManager.CloseDialog()
         {
-            if (_dialogScopes.Count > 0)
+            if (_dialogs.Count > 0)
             {
-                var scopeToClose = _dialogScopes.Pop();
-                scopeToClose.Dispose();
+                var dialog = _dialogs.Pop();
+                _loader.ReleaseInstance(dialog.gameObject);
+                dialog.Dispose();
             }
         }
     }

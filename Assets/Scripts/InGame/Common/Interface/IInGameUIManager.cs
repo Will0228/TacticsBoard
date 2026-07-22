@@ -1,8 +1,10 @@
+using Cysharp.Threading.Tasks;
+
 namespace TacticsBoard.InGame.Common
 {
     public interface IInGameUIManager
     {
-        void OpenDialog(DialogType dialogType);
+        UniTask OpenDialog(DialogType dialogType);
         void CloseDialog();
     }
 }

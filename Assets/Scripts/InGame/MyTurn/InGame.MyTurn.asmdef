@@ -2,13 +2,15 @@
     "name": "InGame.MyTurn",
     "rootNamespace": "",
     "references": [
+        "GUID:2471f5b17661cf747953987a50e0c7d3",
+        "GUID:e4617a407bf185249b150e8672891db7",
+        "GUID:1cd470adefd3c2e4f9262199f2ab67e8",
+        "GUID:e9f73797d9b15134aa6c38e987947948",
         "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
         "GUID:f51ebe6a0ceec4240a699833d6309b23",
         "GUID:0dd8fca826f5a924a8fbf1e5031c2438",
-        "GUID:602203a26778db7409b23ccc8af94a3e",
-        "GUID:e4617a407bf185249b150e8672891db7",
-        "GUID:2471f5b17661cf747953987a50e0c7d3",
-        "GUID:12c5ba39464cbca498789f92d7bf6c51"
+        "GUID:12c5ba39464cbca498789f92d7bf6c51",
+        "GUID:602203a26778db7409b23ccc8af94a3e"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

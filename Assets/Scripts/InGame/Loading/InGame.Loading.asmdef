@@ -1,0 +1,24 @@
+{
+    "name": "InGame.Loading",
+    "rootNamespace": "",
+    "references": [
+        "GUID:8139ec344a1d7f3439b7b34a796255a1",
+        "GUID:602203a26778db7409b23ccc8af94a3e",
+        "GUID:557c4b7d8a1041348955cf01569a9c39",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:aff632302a0b84b498c3f33f7639b4d3",
+        "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
+        "GUID:12c5ba39464cbca498789f92d7bf6c51",
+        "GUID:77221876cc6b8244180b96e320b1bcd4",
+        "GUID:c7f85173ba8c8cf40945eb6fe26b78cd"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
