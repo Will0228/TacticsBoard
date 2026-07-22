@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Generic;
+using TacticsBoard.InGame.Base;
+using TacticsBoard.InGame.Character;
+using TacticsBoard.InGame.GameSettingManager;
+using TacticsBoard.InGame.Team;
+using VContainer;
+
+namespace TacticsBoard.InGame.Common
+{
+    public struct CharacterData
+    {
+        public string Id { get; init; }
+        public CharacterRoleType Role { get; init; }
+        public bool IsMyTeam { get; init; }
+    }
+    
+    public sealed class BoardModel
+    {
+        private readonly MyTeamModel _myTeamModel;
+        private readonly OpponentTeamModel _opponentTeamModel;
+        
+        // 0, 10は盤面の外を意味しています
+        public string[,] BoardCharacterIds { get; private set; } = new string[11, 11];
+        public MoveRangeMap Map { get; private set; } = new();
+
+        [Inject]
+        public BoardModel(IObjectResolver resolver)
+        {
+            _myTeamModel = resolver.Resolve<MyTeamModel>();
+            _opponentTeamModel = resolver.Resolve<OpponentTeamModel>();
+        }
+
+        public void SetDefaultData(IEnumerable<CharacterDefaultSetting> myCharacterSettings, IEnumerable<CharacterDefaultSetting> opponentCharacterSettings)
+        {
+            foreach (var myCharacterSetting in myCharacterSettings)
+            {
+                Allocation(myCharacterSetting, true);
+            }
+
+            foreach (var opponentCharacterSetting in opponentCharacterSettings)
+            {
+                Allocation(opponentCharacterSetting, false);
+            }
+
+            return;
+
+            void Allocation(CharacterDefaultSetting setting, bool isMyTeam)
+            {
+                BoardCharacterIds[setting.Position.y + 5, setting.Position.x + 5] = setting.Id;
+            }
+        }
+
+        public (int x, int y) GetTargetPosition(string characterId)
+        {
+            for (int i = 1; i < BoardCharacterIds.GetLength(1) - 1; i++)
+            {
+                for (int j = 1; j < BoardCharacterIds.GetLength(0) - 1; j++)
+                {
+                    if (BoardCharacterIds[i, j] == characterId)
+                    {
+                        return (j, i);
+                    }
+                }
+            }
+            
+            throw new ArgumentOutOfRangeException($"{characterId} が 現在盤面上に管理されていません");
+        }
+
+        public void ResetMoveRangeMap() => Map.Reset(BoardCharacterIds, _myTeamModel.CharacterDict, _opponentTeamModel.CharacterDict);
+
+        /// <summary>
+        /// 選択したキャラクター情報をセットしたデータを渡す
+        /// </summary>
+        public MoveRangeMap GetMoveCharacterSetMap(int x, int y)
+        {
+            Map.OverrideOwnTerritory(x, y);
+            return Map;
+        }
+    }
+}

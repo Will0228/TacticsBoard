@@ -1,54 +1,124 @@
+using Cysharp.Threading.Tasks;
 using InGame.MyTurn.DrawPhase;
+using MyNamespace;
+using TacticsBoard.Common;
+using TacticsBoard.Core;
 using TacticsBoard.InGame.Common;
-using TacticsBoard.InGame.Model;
+using TacticsBoard.InGame.GameSettingManager;
+using TacticsBoard.InGame.Loading;
 using TacticsBoard.InGame.MyTurn;
-using TacticsBoard.InGame.Presenter;
-using TacticsBoard.InGame.View;
+using TacticsBoard.InGame.Team;
 using UnityEngine;
-using UnityEngine.Serialization;
 using VContainer;
 using VContainer.Unity;
 
 namespace TacticsBoard.InGame
 {
-    public class InGameLifetimeScope : LifetimeScope
+    public sealed class InGameLifetimeScope : LifetimeScope
     {
-        [FormerlySerializedAs("overviewView")]
+        [SerializeField] private InGameFieldObjectSettings _inGameFieldObjectSettings;
+        [SerializeField] private BoardView _boardView;
+        [SerializeField] private BoardTapHandler _boardTapHandler;
+         
+        [SerializeField] private LoadingView _loadingView;
+        [SerializeField] private HUDView _hudView;
+        [SerializeField] private SelectApplyEffectPhaseNavigationView _selectApplyEffectPhaseNavigationView;
+        
         [Header("ドローフェーズ")]
         
         [Header("アクション選択")]
-        [Header("トップ画面")]
-        [SerializeField] private HUDView hudView;
-        [Header("手札確認")] 
-        [SerializeField] private HandCheckScreenView _handCheckView;
+        
+        [Header("実行フェーズ")]
+        [SerializeField] private ExecuteActionPhaseView _executeActionPhaseView;
+
+        private bool _initialized;
+
+        protected override void Awake()
+        {
+            ExecuteAsync().Forget();
+
+            async UniTask ExecuteAsync()
+            {
+                await UniTask.WaitUntil(() => UndisposableLifetimeScope.Instance != null);
+                parentReference.Object = UndisposableLifetimeScope.Instance;
+                base.Awake();
+            }
+        }
         
         protected override void Configure(IContainerBuilder builder)
         {
+            base.Configure(builder);
+            
+            builder.RegisterEntryPoint<InGameBootstrapper>();
+            
+            builder.Register<MyTurnState>(Lifetime.Transient);
+            
             #region ドローフェーズ
 
-            builder.Register<DrawPhaseController>(Lifetime.Singleton);
+            builder.Register<DrawPhaseController>(Lifetime.Transient);
 
             #endregion
 
             #region アクション選択
 
-            builder.Register<SelectActionPhaseController>(Lifetime.Singleton);
-            
-            // Overview
-            builder.RegisterComponent(hudView);
-            builder.Register<OnlyCheckHUDPresenter>(Lifetime.Singleton);
-            builder.Register<HUDModel>(Lifetime.Singleton);
+            builder.Register<SelectActionPhaseController>(Lifetime.Transient);
             
             // HandCheck
-            builder.RegisterComponent(_handCheckView);
-            builder.Register<HandCheckScreenPresenter>(Lifetime.Singleton);
-            builder.Register<HandCheckScreenModel>(Lifetime.Singleton);
+            // builder.RegisterComponent(_handCheckView);
+            // builder.Register<HandCheckScreenPresenter>(Lifetime.Singleton);
+            // builder.Register<HandCheckScreenModel>(Lifetime.Singleton);
+
+            #endregion
+
+            #region 効果適用選択
+
+            builder.Register<SelectApplyEffectPhaseController>(Lifetime.Transient);
+
+            builder.Register<SelectApplyEffectPhaseNavigationPresenter>(Lifetime.Singleton);
+            builder.RegisterComponent(_selectApplyEffectPhaseNavigationView);
+            builder.Register<SelectApplyEffectPhaseNavigationModel>(Lifetime.Singleton);
+            
+            builder.Register<SelectApplyEffectPhaseBoardPresenter>(Lifetime.Singleton);
+
+            #endregion
+
+            #region 実行フェーズ
+
+            builder.Register<ExecuteActionPhaseController>(Lifetime.Singleton);
+            builder.Register<ExecuteActionPhasePresenter>(Lifetime.Singleton);
+            builder.Register<ExecuteActionPhaseModel>(Lifetime.Singleton);
+            builder.RegisterComponent(_executeActionPhaseView);
 
             #endregion
 
             #region 共通
 
+            builder.Register<InGameManager>(Lifetime.Singleton);
+            builder.RegisterComponent(_inGameFieldObjectSettings);
+            
+            builder.RegisterComponent(_boardView);
+            builder.RegisterComponent(_boardTapHandler);
+
+            builder.Register<BoardModel>(Lifetime.Singleton);
+            builder.Register<MyTeamModel>(Lifetime.Singleton);
+            builder.Register<OpponentTeamModel>(Lifetime.Singleton);
+
+            builder.Register<LoadingState>(Lifetime.Transient);
+            builder.Register<LoadingPresenter>(Lifetime.Singleton);
+            builder.RegisterComponent(_loadingView);
+            
+            builder.RegisterComponent(_hudView);
+            builder.Register<HUDPresenter>(Lifetime.Singleton);
+            builder.Register<HUDModel>(Lifetime.Singleton);
+            
             builder.Register<IInGameUIManager, InGameUIManager>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<StateMachine>();
+            // builder.Register<IStateSwitcher, StateMachine>(Lifetime.Singleton);
+            builder.Register<IStateFactory, InGameStateFactory>(Lifetime.Singleton);
+            builder.Register<InGameModalFactory>(Lifetime.Singleton);
+            builder.Register<CharacterFactory>(Lifetime.Singleton);
+
+            builder.Register<InGameDefaultDataStore>(Lifetime.Singleton);
 
             #endregion
         }

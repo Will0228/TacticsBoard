@@ -1,3 +1,4 @@
+using R3;
 using TacticsBoard.InGame.Base;
 
 namespace InGame.MyTurn.DrawPhase
@@ -8,9 +9,9 @@ namespace InGame.MyTurn.DrawPhase
     /// </summary>
     public sealed class DrawPhaseController : InGamePhaseControllerBase
     {
-        public override void Initialize()
+        public override void Initialize(bool isFirstTransition)
         {
-            
+            onEndSubject.OnNext(Unit.Default);
         }
     }
 }

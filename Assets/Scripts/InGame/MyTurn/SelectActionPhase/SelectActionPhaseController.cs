@@ -1,35 +1,43 @@
-using InGame.MyTurn.SelectAction.Model;
+using R3;
 using TacticsBoard.InGame.Base;
-using TacticsBoard.InGame.Presenter;
+using TacticsBoard.InGame.Common;
 using VContainer;
 
 namespace TacticsBoard.InGame.MyTurn
 {
     public sealed class SelectActionPhaseController : InGamePhaseControllerBase
     {
+        private readonly IInGameUIManager _inGameUIManager;
+        
         // 常に描画
-        private readonly OperableHUDPresenter _operableHUDPresenter;
+        private readonly HUDPresenter _hudPresenter;
         
         // どれか1つのみが描画
-        private readonly HandCheckScreenPresenter _handCheckScreenPresenter;
+        // private readonly HandCheckScreenPresenter _handCheckScreenPresenter;
         
         [Inject]
         public SelectActionPhaseController(IObjectResolver resolver)
         {
-            _handCheckScreenPresenter = resolver.Resolve<HandCheckScreenPresenter>();
-            _operableHUDPresenter = resolver.Resolve<OperableHUDPresenter>();
+            _inGameUIManager = resolver.Resolve<IInGameUIManager>();
+            // _handCheckScreenPresenter = resolver.Resolve<HandCheckScreenPresenter>();
+            _hudPresenter = resolver.Resolve<HUDPresenter>();
         }
 
-        public override void Initialize()
+        public override void Initialize(bool isFirstTransition)
         {
             Bind();
         }
 
         private void Bind()
         {
-            // _operableHUDPresenter.OnDisplayHandButtonClickedAsObservable
-            //     .Subscribe(_ => _handCheckScreenPresenter.Display())
-            //     .AddTo(disposable);
+            // _hudPresenter.OnDisplayOpponentUsedCardClickedAsObservable
+            //     .Subscribe(_ => OnDisplayOpponentUsedCardButtonClicked())
+            //     .AddTo(compositeDisposable);
+
+            _hudPresenter.OnDisplayOpponentUsedCardClickedAsObservable
+                .Subscribe(_ => onEndSubject.OnNext(Unit.Default))
+                // .Subscribe(_ => _inGameUIManager.OpenDialog(DialogType.UsedCardDialog))
+                .AddTo(disposable);
         }
     }
 }
