@@ -6,6 +6,7 @@ using R3;
 using TacticsBoard.Core;
 using TacticsBoard.InGame.Base;
 using TacticsBoard.InGame.Common;
+using UnityEngine;
 using VContainer;
 
 namespace TacticsBoard.InGame.MyTurn
@@ -42,6 +43,7 @@ namespace TacticsBoard.InGame.MyTurn
 
         protected override UniTask EnterAsync()
         {
+            Debug.LogWarning("あなたのターンです");
             SetNextPhase(0);
             return UniTask.CompletedTask;
         }
