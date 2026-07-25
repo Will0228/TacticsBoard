@@ -7,6 +7,7 @@ using TacticsBoard.InGame.Common;
 using TacticsBoard.InGame.GameSettingManager;
 using TacticsBoard.InGame.Loading;
 using TacticsBoard.InGame.MyTurn;
+using TacticsBoard.InGame.OpponentTurn;
 using TacticsBoard.InGame.Team;
 using UnityEngine;
 using VContainer;
@@ -23,6 +24,8 @@ namespace TacticsBoard.InGame
         [SerializeField] private LoadingView _loadingView;
         [SerializeField] private HUDView _hudView;
         [SerializeField] private SelectApplyEffectPhaseNavigationView _selectApplyEffectPhaseNavigationView;
+        
+        [SerializeField] private PhotonConnector _photonConnector;
         
         [Header("ドローフェーズ")]
         
@@ -52,6 +55,7 @@ namespace TacticsBoard.InGame
             builder.RegisterEntryPoint<InGameBootstrapper>();
             
             builder.Register<MyTurnState>(Lifetime.Transient);
+            builder.Register<OpponentTurnState>(Lifetime.Transient);
             
             #region ドローフェーズ
 
@@ -102,6 +106,8 @@ namespace TacticsBoard.InGame
             builder.Register<BoardModel>(Lifetime.Singleton);
             builder.Register<MyTeamModel>(Lifetime.Singleton);
             builder.Register<OpponentTeamModel>(Lifetime.Singleton);
+            
+            builder.RegisterComponent(_photonConnector);
 
             builder.Register<LoadingState>(Lifetime.Transient);
             builder.Register<LoadingPresenter>(Lifetime.Singleton);

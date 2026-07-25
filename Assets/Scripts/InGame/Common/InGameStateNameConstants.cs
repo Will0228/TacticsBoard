@@ -4,5 +4,6 @@ namespace TacticsBoard.InGame.Common
     {
         public const string LoadingStateName = "Loading";
         public const string MyTurnStateName = "MyTurn";
+        public const string OpponentTurnStateName = "OpponentTurn";
     }
 }
