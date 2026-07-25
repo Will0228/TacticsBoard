@@ -8,6 +8,7 @@ using TacticsBoard.InGame.GameSettingManager;
 using TacticsBoard.InGame.Loading;
 using TacticsBoard.InGame.MyTurn;
 using TacticsBoard.InGame.OpponentTurn;
+using TacticsBoard.InGame.ReflectionTurn;
 using TacticsBoard.InGame.Team;
 using UnityEngine;
 using VContainer;
@@ -26,13 +27,14 @@ namespace TacticsBoard.InGame
         [SerializeField] private SelectApplyEffectPhaseNavigationView _selectApplyEffectPhaseNavigationView;
         
         [SerializeField] private PhotonConnector _photonConnector;
+        [SerializeField] private TurnManager _turnManager;
         
         [Header("ドローフェーズ")]
         
         [Header("アクション選択")]
         
         [Header("実行フェーズ")]
-        [SerializeField] private ExecuteActionPhaseView _executeActionPhaseView;
+        [SerializeField] private ExecuteActionView _executeActionPhaseView;
 
         private bool _initialized;
 
@@ -56,6 +58,9 @@ namespace TacticsBoard.InGame
             
             builder.Register<MyTurnState>(Lifetime.Transient);
             builder.Register<OpponentTurnState>(Lifetime.Transient);
+            builder.Register<ReflectionTurnState>(Lifetime.Transient);
+            
+            builder.Register<MyTurnStateModel>(Lifetime.Singleton);
             
             #region ドローフェーズ
 
@@ -88,9 +93,8 @@ namespace TacticsBoard.InGame
 
             #region 実行フェーズ
 
-            builder.Register<ExecuteActionPhaseController>(Lifetime.Singleton);
-            builder.Register<ExecuteActionPhasePresenter>(Lifetime.Singleton);
-            builder.Register<ExecuteActionPhaseModel>(Lifetime.Singleton);
+            builder.Register<ExecuteActionPresenter>(Lifetime.Singleton);
+            builder.Register<ExecuteActionModel>(Lifetime.Singleton);
             builder.RegisterComponent(_executeActionPhaseView);
 
             #endregion
@@ -108,6 +112,7 @@ namespace TacticsBoard.InGame
             builder.Register<OpponentTeamModel>(Lifetime.Singleton);
             
             builder.RegisterComponent(_photonConnector);
+            builder.RegisterComponent(_turnManager);
 
             builder.Register<LoadingState>(Lifetime.Transient);
             builder.Register<LoadingPresenter>(Lifetime.Singleton);

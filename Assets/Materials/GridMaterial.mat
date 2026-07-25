@@ -31,7 +31,7 @@ Material:
     - _GridCount: 9
     - _Is: 1
     - _IsMovable: 1
-    - _IsNormalAction: 0
+    - _IsNormalAction: 1
     m_Floats:
     - _EdgeThickness: 0.01
     - _GridCount: 4.62

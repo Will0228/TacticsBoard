@@ -1,5 +1,8 @@
 using Cysharp.Threading.Tasks;
+using R3;
 using TacticsBoard.Core;
+using TacticsBoard.InGame.Common;
+using TacticsBoard.InGame.GameSettingManager;
 using UnityEngine;
 using VContainer;
 
@@ -7,8 +10,20 @@ namespace TacticsBoard.InGame.OpponentTurn
 {
     public sealed class OpponentTurnState : StateBase
     {
+        private readonly TurnManager _turnManager;
+
         public OpponentTurnState(IObjectResolver resolver) : base(resolver)
         {
+            _turnManager = resolver.Resolve<TurnManager>();
+            
+            SetEvent();
+        }
+
+        private void SetEvent()
+        {
+            _turnManager.OnChangeTurnAsObservable
+                .Subscribe(_ => SetNextState(InGameStateNameConstants.ReflectionTurnStateName))
+                .AddTo(compositeDisposable);
         }
 
         protected override UniTask EnterAsync()

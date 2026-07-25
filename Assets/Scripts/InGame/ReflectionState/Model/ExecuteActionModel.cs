@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TacticsBoard.InGame.MyTurn
 {
-    public sealed class ExecuteActionPhaseModel
+    public sealed class ExecuteActionModel
     {
         public Vector2Int NextPosition { get; private set; }
         public CharacterPresenter Target { get; private set; }

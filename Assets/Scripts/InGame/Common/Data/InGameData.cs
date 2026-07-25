@@ -12,7 +12,7 @@ namespace TacticsBoard.InGame.Base
 
         public CharacterDefaultSetting(CharacterRoleType role, Vector2Int position, float yPosition)
         {
-            Id = Guid.NewGuid().ToString();
+            Id = $"{role}_{position.x}_{position.y}";
             Role = role;
             Position = position;
             YPosition = yPosition;

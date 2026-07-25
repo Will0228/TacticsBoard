@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TacticsBoard.InGame.MyTurn
 {
-    public sealed class ExecuteActionPhaseView : MonoBehaviour
+    public sealed class ExecuteActionView : MonoBehaviour
     {
         public void MoveCharacter(CharacterPresenter character, Vector2Int nextPosition)
         {
