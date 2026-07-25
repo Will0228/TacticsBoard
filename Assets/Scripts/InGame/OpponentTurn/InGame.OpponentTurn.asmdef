@@ -1,0 +1,21 @@
+{
+    "name": "InGame.OpponentTurn",
+    "rootNamespace": "",
+    "references": [
+        "GUID:57c32fc907df0f54e8e6e8f0d2488336",
+        "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
+        "GUID:602203a26778db7409b23ccc8af94a3e",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:c7f85173ba8c8cf40945eb6fe26b78cd",
+        "GUID:12c5ba39464cbca498789f92d7bf6c51"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

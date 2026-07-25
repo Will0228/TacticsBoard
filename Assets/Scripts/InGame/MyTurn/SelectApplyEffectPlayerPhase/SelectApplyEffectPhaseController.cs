@@ -13,7 +13,8 @@ namespace TacticsBoard.InGame.MyTurn
         private readonly MyTeamModel  _myTeamModel;
         private readonly BoardModel _boardModel;
         private readonly BoardTapHandler _boardTapHandler;
-        private readonly ExecuteActionPhaseModel _executeActionPhaseModel;
+        private readonly ExecuteActionModel _executeActionPhaseModel;
+        private readonly MyTurnStateModel _myTurnStateModel;
         
         [Inject]
         public SelectApplyEffectPhaseController(IObjectResolver resolver)
@@ -23,7 +24,8 @@ namespace TacticsBoard.InGame.MyTurn
             _myTeamModel = resolver.Resolve<MyTeamModel>();
             _boardModel = resolver.Resolve<BoardModel>();
             _boardTapHandler = resolver.Resolve<BoardTapHandler>();
-            _executeActionPhaseModel = resolver.Resolve<ExecuteActionPhaseModel>();
+            _executeActionPhaseModel = resolver.Resolve<ExecuteActionModel>();
+            _myTurnStateModel = resolver.Resolve<MyTurnStateModel>();
             
             Bind();
             SetEvent();
@@ -58,7 +60,7 @@ namespace TacticsBoard.InGame.MyTurn
             _boardTapHandler.OnGridTappedAsObservable()
                 .Subscribe(position =>
                 {
-                    _executeActionPhaseModel.SetData(position, _myTeamModel.CharacterList[_navigationPresenter.CurrentSelectedCharacterIndex]);
+                    _myTurnStateModel.SetData(position, _myTeamModel.CharacterList[_navigationPresenter.CurrentSelectedCharacterIndex]);
                     onEndSubject.OnNext(Unit.Default);
                 })
                 .AddTo(disposable);

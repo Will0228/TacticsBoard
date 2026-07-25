@@ -6,6 +6,7 @@ using R3;
 using TacticsBoard.Core;
 using TacticsBoard.InGame.Base;
 using TacticsBoard.InGame.Common;
+using TacticsBoard.InGame.GameSettingManager;
 using UnityEngine;
 using VContainer;
 
@@ -13,6 +14,8 @@ namespace TacticsBoard.InGame.MyTurn
 {
     public sealed class MyTurnState : TickableStateBase
     {
+        private readonly TurnManager _turnManager;
+        private readonly MyTurnStateModel _model;
         private readonly List<InGamePhaseControllerBase> _controllerQueue = new();
         
         private int _currentPhaseIndex;
@@ -22,10 +25,20 @@ namespace TacticsBoard.InGame.MyTurn
         [Inject]
         public MyTurnState(IObjectResolver resolver) : base(resolver)
         {
+            _turnManager = resolver.Resolve<TurnManager>();
+            _model = resolver.Resolve<MyTurnStateModel>();
             _controllerQueue.Add(resolver.Resolve<DrawPhaseController>());
             _controllerQueue.Add(resolver.Resolve<SelectActionPhaseController>());
             _controllerQueue.Add(resolver.Resolve<SelectApplyEffectPhaseController>());
-            _controllerQueue.Add(resolver.Resolve<ExecuteActionPhaseController>());
+            
+            SetEvent();
+        }
+
+        private void SetEvent()
+        {
+            _turnManager.OnChangeTurnAsObservable
+                .Subscribe(_ => SetNextState(InGameStateNameConstants.ReflectionTurnStateName))
+                .AddTo(compositeDisposable);
         }
 
         protected override UniTask ExitAsync()
@@ -61,6 +74,8 @@ namespace TacticsBoard.InGame.MyTurn
                 {
                     ((IDisposable)controller).Dispose();
                 }
+                _turnManager.NotifyTurnResult(_model.CachedNextPosition, _model.CachedTarget);
+                return;
             }
             
             _currentPhaseIndex = targetIndex;

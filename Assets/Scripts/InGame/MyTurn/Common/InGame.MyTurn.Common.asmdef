@@ -1,0 +1,16 @@
+{
+    "name": "InGame.MyTurn.Common",
+    "rootNamespace": "",
+    "references": [
+        "GUID:12c5ba39464cbca498789f92d7bf6c51"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

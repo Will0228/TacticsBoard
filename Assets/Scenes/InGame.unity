@@ -971,7 +971,8 @@ MonoBehaviour:
   parentReference:
     TypeName: 
   autoRun: 1
-  autoInjectGameObjects: []
+  autoInjectGameObjects:
+  - {fileID: 1827345749}
   _inGameFieldObjectSettings: {fileID: 1827345752}
   _boardView: {fileID: 1913774033}
   _boardTapHandler: {fileID: 1708882503}
@@ -979,6 +980,7 @@ MonoBehaviour:
   _hudView: {fileID: 1988973301}
   _selectApplyEffectPhaseNavigationView: {fileID: 2086153263}
   _photonConnector: {fileID: 1155885141}
+  _turnManager: {fileID: 1827345754}
   _executeActionPhaseView: {fileID: 1827345753}
 --- !u!1 &1155885140
 GameObject:
@@ -1610,6 +1612,8 @@ GameObject:
   - component: {fileID: 1827345751}
   - component: {fileID: 1827345752}
   - component: {fileID: 1827345753}
+  - component: {fileID: 1827345754}
+  - component: {fileID: 1827345755}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1661,6 +1665,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b20892eecb20c744cb6be485fecf4861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1827345754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827345749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf4f6b6e1e490104e91d66d40f77e671, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1827345755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827345749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 1
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1001 &1902926349
 PrefabInstance:
   m_ObjectHideFlags: 0
