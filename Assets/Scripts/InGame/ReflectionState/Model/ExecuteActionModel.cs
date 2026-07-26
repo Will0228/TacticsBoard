@@ -7,11 +7,13 @@ namespace TacticsBoard.InGame.MyTurn
     {
         public Vector2Int NextPosition { get; private set; }
         public CharacterPresenter Target { get; private set; }
+        public bool IsMyAction { get; private set; }
         
-        public void SetData(Vector2Int nextPosition, CharacterPresenter target)
+        public void SetData(Vector2Int nextPosition, CharacterPresenter target, bool isMyAction)
         {
             NextPosition = nextPosition;
             Target = target;
+            IsMyAction = isMyAction;
         }
     }
 }

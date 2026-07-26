@@ -8,6 +8,7 @@ namespace TacticsBoard.InGame.MyTurn
         public void MoveCharacter(CharacterPresenter character, Vector2Int nextPosition)
         {
             character.ChangePosition(nextPosition);
+            Debug.Log($"nextPosition : {nextPosition}");
         }
     }
 }

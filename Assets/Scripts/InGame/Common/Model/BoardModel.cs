@@ -4,6 +4,7 @@ using TacticsBoard.InGame.Base;
 using TacticsBoard.InGame.Character;
 using TacticsBoard.InGame.GameSettingManager;
 using TacticsBoard.InGame.Team;
+using UnityEngine;
 using VContainer;
 
 namespace TacticsBoard.InGame.Common
@@ -17,11 +18,14 @@ namespace TacticsBoard.InGame.Common
     
     public sealed class BoardModel
     {
+        private const int RANGE = 9;
+        public int Range => RANGE;
+        
         private readonly MyTeamModel _myTeamModel;
         private readonly OpponentTeamModel _opponentTeamModel;
         
         // 0, 10は盤面の外を意味しています
-        public string[,] BoardCharacterIds { get; private set; } = new string[11, 11];
+        public string[,] BoardCharacterIds { get; private set; } = new string[RANGE + 2, RANGE + 2];
         public MoveRangeMap Map { get; private set; } = new();
 
         [Inject]

@@ -10,9 +10,9 @@ namespace TacticsBoard.InGame.Base
         public Vector2Int Position { get; } // x, y それぞれ1 ~ 9のどこにいるか
         public float YPosition { get; }
 
-        public CharacterDefaultSetting(CharacterRoleType role, Vector2Int position, float yPosition)
+        public CharacterDefaultSetting(CharacterRoleType role, int index, string prefixId, Vector2Int position, float yPosition)
         {
-            Id = $"{role}_{position.x}_{position.y}";
+            Id = $"{prefixId}_{role}_{index}";
             Role = role;
             Position = position;
             YPosition = yPosition;

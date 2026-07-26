@@ -1,3 +1,4 @@
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using TacticsBoard.Common;
 using VContainer;
@@ -16,12 +17,12 @@ namespace TacticsBoard.InGame.Common
             _loader = resolver.Resolve<IAddressableAssetLoader>();
         }
         
-        public async UniTask<ModalLifetimeScopeBase> Create(DialogType dialogType)
+        public async UniTask<ModalLifetimeScopeBase> CreateAsync(DialogType dialogType, CancellationToken token)
         {
             var addressableKey = _dialogRegistry.GetCache()[dialogType];
             if (!string.IsNullOrEmpty(addressableKey))
             {
-                var prefab = await _loader.InstantiateAssetAsync(addressableKey);
+                var prefab = await _loader.InstantiateAssetAsync(addressableKey, token);
                 return prefab.GetComponent<ModalLifetimeScopeBase>();
             }
 

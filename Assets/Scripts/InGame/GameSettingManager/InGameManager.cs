@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using TacticsBoard.InGame.Character;
 using TacticsBoard.InGame.Common;
@@ -29,7 +30,7 @@ namespace TacticsBoard.InGame.GameSettingManager
             _opponentTeamModel = resolver.Resolve<OpponentTeamModel>();
         }
 
-        public async UniTask InitializeAsync()
+        public async UniTask InitializeAsync(CancellationToken token)
         {
             var tasks = new List<UniTask>();
             tasks.Add(CreateCharactersAsync());
@@ -39,7 +40,7 @@ namespace TacticsBoard.InGame.GameSettingManager
 
             UniTask SettingBoardAsync()
             {
-                _boardModel.SetDefaultData(_defaultDataStore.MyCharacterSettings.Values, _defaultDataStore.OpponentCharacterSettings.Values);
+                _boardModel.SetDefaultData(_defaultDataStore.Player1CharacterSettings.Values, _defaultDataStore.Player2CharacterSettings.Values);
                 return UniTask.CompletedTask;
             }
 
@@ -52,7 +53,7 @@ namespace TacticsBoard.InGame.GameSettingManager
                 await UniTask.WhenAll(actionTasks);
                 return;
 
-                async UniTask CommonActionAsync(TeamModelBase teamModel, Transform parent, bool isMyTeam)
+                async UniTask CommonActionAsync(TeamModelBase teamModel, Transform parent, bool isPlayer1)
                 {
                     var createTasks = new List<UniTask<(string, CharacterPresenter)>>();
                     foreach (var roleType in roleTypes)
@@ -62,7 +63,7 @@ namespace TacticsBoard.InGame.GameSettingManager
                             continue;
                         }
                     
-                        createTasks.Add(_characterFactory.CreateAsync((CharacterDetailRoleType)roleType, parent, isMyTeam));
+                        createTasks.Add(_characterFactory.CreateAsync((CharacterDetailRoleType)roleType, parent, isPlayer1, token));
                     }
                 
                     var results = await UniTask.WhenAll(createTasks);
