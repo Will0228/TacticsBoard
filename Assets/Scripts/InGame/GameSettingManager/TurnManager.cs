@@ -28,13 +28,17 @@ namespace TacticsBoard.InGame.GameSettingManager
         
         public void NotifyTurnResult(Vector2Int nextPosition, CharacterPresenter target)
         {
-            photonView.RPC(nameof(RpcOnTurnResultCompleted), RpcTarget.All, nextPosition.x, nextPosition.y, target.Id);
+            var actorNumber = PhotonNetwork.LocalPlayer.ActorNumber;
+            photonView.RPC(nameof(RpcOnTurnResultCompleted), RpcTarget.All, nextPosition.x, nextPosition.y, target.Id, actorNumber);
         }
         
         [PunRPC]
-        private void RpcOnTurnResultCompleted(int nextPositionX, int nextPositionY, string targetId)
+        private void RpcOnTurnResultCompleted(int nextPositionX, int nextPositionY, string targetId, int actorNumber)
         {
-            _executeActionModel.SetData(new Vector2Int(nextPositionX, nextPositionY), _myTeamModel.CharacterDict[targetId]);
+            var isMyAction = PhotonNetwork.LocalPlayer.ActorNumber == actorNumber;
+            print($"isMyAction: {isMyAction}");
+            var character = isMyAction ? _myTeamModel.CharacterDict[targetId] : _opponentTeamModel.CharacterDict[targetId];
+            _executeActionModel.SetData(new Vector2Int(nextPositionX, nextPositionY), character, isMyAction);
             _onChangeTurnSubject.OnNext(Unit.Default);
         }
 

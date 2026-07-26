@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -99,7 +100,7 @@ namespace TacticsBoard.Common
             }
         }
 
-        public async UniTask<GameObject> InstantiateAssetAsync(string key, Transform parent = null, bool trackHandle = true)
+        public async UniTask<GameObject> InstantiateAssetAsync(string key, CancellationToken token, Transform parent = null, bool trackHandle = true)
         {
             if (_loadedAssetHandles.TryGetValue(key, out var existingHandle))
             {
@@ -110,14 +111,14 @@ namespace TacticsBoard.Common
                 }
                 else if (existingHandle.IsValid() && !existingHandle.IsDone)
                 {
-                    await existingHandle.ToUniTask();
+                    await existingHandle.ToUniTask(cancellationToken: token);
                     return existingHandle.Result as GameObject;
                 }
             }
             
             Debug.Log($"アセットをインスタンス化します : {key}");
             var handle = Addressables.InstantiateAsync(key, parent);
-            await handle.ToUniTask();
+            await handle.ToUniTask(cancellationToken: token);
 
             if (handle.Status == AsyncOperationStatus.Succeeded)
             {

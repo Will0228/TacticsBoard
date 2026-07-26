@@ -10,6 +10,7 @@ using TacticsBoard.InGame.MyTurn;
 using TacticsBoard.InGame.OpponentTurn;
 using TacticsBoard.InGame.ReflectionTurn;
 using TacticsBoard.InGame.Team;
+using TacticsBoard.InGame.Utility;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -100,7 +101,7 @@ namespace TacticsBoard.InGame
             #endregion
 
             #region 共通
-
+            
             builder.Register<InGameManager>(Lifetime.Singleton);
             builder.RegisterComponent(_inGameFieldObjectSettings);
             
@@ -130,6 +131,8 @@ namespace TacticsBoard.InGame
             builder.Register<CharacterFactory>(Lifetime.Singleton);
 
             builder.Register<InGameDefaultDataStore>(Lifetime.Singleton);
+
+            builder.Register<OnlinePositionAdjustUtility>(Lifetime.Singleton);
 
             #endregion
         }

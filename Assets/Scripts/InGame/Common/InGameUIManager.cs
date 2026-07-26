@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using TacticsBoard.Common;
 using VContainer;
@@ -23,13 +24,13 @@ namespace TacticsBoard.InGame.Common
             _loader = resolver.Resolve<IAddressableAssetLoader>();
         }
 
-        async UniTask IInGameUIManager.OpenDialog(DialogType dialogType)
+        async UniTask IInGameUIManager.OpenDialogAsync(DialogType dialogType, CancellationToken token)
         {
             var parentScope = _dialogs.Count > 0 ? _dialogs.Peek() : _parentScope;
             
             using(LifetimeScope.EnqueueParent(parentScope))
             {
-                var instance = await _modalFactory.Create(dialogType);
+                var instance = await _modalFactory.CreateAsync(dialogType, token);
                 if (instance == null)
                 {
                     throw new NullReferenceException($"Dialog instance is null. DialogType: {dialogType}");

@@ -14,16 +14,18 @@ namespace TacticsBoard.InGame.Loading
     {
         private readonly IObjectResolver _resolver;
         private readonly LoadingPresenter _presenter;
-        private readonly InGameManager _inGameManager;
         private readonly PhotonConnector _photonConnector;
+        private readonly InGameManager _inGameManager;
+        private readonly InGameDefaultDataStore  _defaultDataStore;
         
         [Inject]
         public LoadingState(IObjectResolver resolver) : base(resolver)
         {
             _resolver = resolver;
             _presenter = resolver.Resolve<LoadingPresenter>();
-            _inGameManager = resolver.Resolve<InGameManager>();
             _photonConnector = resolver.Resolve<PhotonConnector>();
+            _inGameManager = resolver.Resolve<InGameManager>();
+            _defaultDataStore = resolver.Resolve<InGameDefaultDataStore>();
         }
         
         private void SetEvent()
@@ -32,7 +34,7 @@ namespace TacticsBoard.InGame.Loading
                 .Subscribe(OnCompletedFadeOutAnimation)
                 .AddTo(compositeDisposable);
             
-            _photonConnector.OnJoinedRoomAsObservable
+            _photonConnector.OnGameStartReadyAsObservable
                 .SubscribeAwait((_, ct) => OnCompletedConnectOnlineAsync(ct))
                 .AddTo(compositeDisposable);
         }
@@ -40,13 +42,12 @@ namespace TacticsBoard.InGame.Loading
         protected override async UniTask EnterAsync()
         {
             SetEvent();
-            // FIXME
-            // Photonの接続と比較して両方終わっていないとOnCompletedConnectOnlineAsync呼んじゃだめ
-            _inGameManager.InitializeAsync().Forget();
         }
 
         private async UniTask OnCompletedConnectOnlineAsync(CancellationToken token)
         {
+            _defaultDataStore.SetDefaultData(PhotonNetwork.IsMasterClient);
+            await _inGameManager.InitializeAsync(token);
             _presenter.StartFadeOutAnimation();
         }
 
