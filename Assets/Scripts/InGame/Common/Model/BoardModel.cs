@@ -39,20 +39,53 @@ namespace TacticsBoard.InGame.Common
         {
             foreach (var myCharacterSetting in myCharacterSettings)
             {
-                Allocation(myCharacterSetting, true);
+                Allocation(myCharacterSetting);
             }
 
             foreach (var opponentCharacterSetting in opponentCharacterSettings)
             {
-                Allocation(opponentCharacterSetting, false);
+                Allocation(opponentCharacterSetting);
             }
 
             return;
 
-            void Allocation(CharacterDefaultSetting setting, bool isMyTeam)
+            void Allocation(CharacterDefaultSetting setting)
             {
                 BoardCharacterIds[setting.Position.y + 5, setting.Position.x + 5] = setting.Id;
             }
+        }
+
+        public (bool isMyTeamKingDefeated, bool isOpponentTeamKingDefeated) UpdatePosition(string characterId, Vector2Int position)
+        {
+            var x = position.x + 5;
+            var y = position.y + 5;
+            for (int i = 1; i < BoardCharacterIds.GetLength(1) - 1; i++)
+            {
+                for (int j = 1; j < BoardCharacterIds.GetLength(0) - 1; j++)
+                {
+                    // 動かそうとしているキャラクターの現在位置であれば空にする
+                    if (BoardCharacterIds[i, j] == characterId)
+                    {
+                        BoardCharacterIds[i, j] = string.Empty;
+                    }
+
+                    // 移動後の位置
+                    if (i == y && j == x)
+                    {
+                        // もし移動後の位置にどちらかのキャラクターがいれば
+                        // 引数で渡されるcharacterIdは自分, 相手の両方を考慮する必要があるため両チームのチェックを行う
+                        if (!string.IsNullOrEmpty(BoardCharacterIds[i, j]))
+                        {
+                            _opponentTeamModel.RemoveCharacter(BoardCharacterIds[i, j]);
+                            _myTeamModel.RemoveCharacter(BoardCharacterIds[i, j]);
+                        }
+                        
+                        BoardCharacterIds[i, j] = characterId;
+                    }
+                }
+            }
+            
+            return(_myTeamModel.IsKingDefeated, _opponentTeamModel.IsKingDefeated);
         }
 
         public (int x, int y) GetTargetPosition(string characterId)

@@ -9,6 +9,7 @@ namespace TacticsBoard.InGame.Character
         private readonly CharacterModel _model;
         
         public ICharacterStrategy GetStrategy => _model.Strategy;
+        public CharacterRoleType Role => _model.Role;
         public string Id => _model.Id;
         
         public CharacterPresenter(CharacterView view, CharacterDefaultSetting defaultSetting)

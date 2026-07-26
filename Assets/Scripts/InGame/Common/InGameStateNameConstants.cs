@@ -6,5 +6,6 @@ namespace TacticsBoard.InGame.Common
         public const string MyTurnStateName = "MyTurn";
         public const string OpponentTurnStateName = "OpponentTurn";
         public const string ReflectionTurnStateName = "ReflectionTurn";
+        public const string GameResultStateName = "GameResult";
     }
 }

@@ -38,8 +38,10 @@ namespace TacticsBoard.InGame.GameSettingManager
             var p2MiddleZ  = isMasterClient ? DEFAULT_MIDDLE_Z_POSITION : -DEFAULT_MIDDLE_Z_POSITION;
             var p2BackZ    = isMasterClient ? DEFAULT_BACKWORD_Z_POSITION : -DEFAULT_BACKWORD_Z_POSITION;
 
-            PopulateDictionary(_player1CharacterSettings, PLAYER1_PREFIX, p1ForwardZ, p1MiddleZ, p1BackZ, isMasterClient);
-            PopulateDictionary(_player2CharacterSettings, PLAYER2_PREFIX, p2ForwardZ, p2MiddleZ, p2BackZ, isMasterClient);
+            var p1IsMyTeam = isMasterClient;
+
+            PopulateDictionary(_player1CharacterSettings, PLAYER1_PREFIX, p1ForwardZ, p1MiddleZ, p1BackZ, p1IsMyTeam);
+            PopulateDictionary(_player2CharacterSettings, PLAYER2_PREFIX, p2ForwardZ, p2MiddleZ, p2BackZ, !p1IsMyTeam);
         }
 
         private void PopulateDictionary(
@@ -48,10 +50,10 @@ namespace TacticsBoard.InGame.GameSettingManager
             int forwardZ, 
             int middleZ, 
             int backZ,
-            bool isMasterClient)
+            bool p1IsMyTeam)
         {
             // 視点（マスターかゲストか）によってX方向の並び順や配置を反転させる必要がある場合の調整基盤
-            var xDir = isMasterClient ? 1 : -1;
+            var xDir = p1IsMyTeam ? 1 : -1;
 
             dict.Add(CharacterDetailRoleType.Pawn1, new(CharacterRoleType.Pawn, 1, prefix, new Vector2Int(-4 * xDir, forwardZ), DEFAULT_Y_POSITION));
             dict.Add(CharacterDetailRoleType.Pawn2, new(CharacterRoleType.Pawn, 2, prefix, new Vector2Int(-3 * xDir, forwardZ), DEFAULT_Y_POSITION));

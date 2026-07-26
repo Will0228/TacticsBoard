@@ -57,18 +57,20 @@ namespace TacticsBoard.InGame.Character
         /// </summary>
         public void UpdateMovableArea(int x, int y)
         {
-            if (_cache[y, x] == MapStatusType.None)
+            if (_cache[y, x] == MapStatusType.None || (_cache[y, x] & MapStatusType.ExistAlly) != 0)
             {
                 return;
             }
             
-            if (_cache[y, x] == MapStatusType.Immovable)
+            
+            if ((_cache[y, x] & MapStatusType.ExistEnemy) != 0)
             {
                 _cache[y, x] = MapStatusType.Movable;
+                _cache[y, x] |= MapStatusType.ExistEnemy;
             }
-            else if (_cache[y, x] == MapStatusType.ExistEnemy)
+            else if ((_cache[y, x] & MapStatusType.Immovable) != 0)
             {
-                _cache[y, x] |= MapStatusType.Movable;
+                _cache[y, x] = MapStatusType.Movable;
             }
             
             // 上記以外の条件では移動できるという状態にはならない
