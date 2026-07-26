@@ -11,10 +11,12 @@ namespace TacticsBoard.InGame.OpponentTurn
     public sealed class OpponentTurnState : StateBase
     {
         private readonly TurnManager _turnManager;
+        private readonly InGameCommonModel _commonModel;
 
         public OpponentTurnState(IObjectResolver resolver) : base(resolver)
         {
             _turnManager = resolver.Resolve<TurnManager>();
+            _commonModel = resolver.Resolve<InGameCommonModel>();
             
             SetEvent();
         }
@@ -29,6 +31,7 @@ namespace TacticsBoard.InGame.OpponentTurn
         protected override UniTask EnterAsync()
         {
             Debug.LogWarning("相手のターンです");
+            _commonModel.SetIsMyTurn(false);
             return UniTask.CompletedTask;
         }
 

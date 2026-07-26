@@ -9,6 +9,7 @@ using TacticsBoard.InGame.Loading;
 using TacticsBoard.InGame.MyTurn;
 using TacticsBoard.InGame.OpponentTurn;
 using TacticsBoard.InGame.ReflectionTurn;
+using TacticsBoard.InGame.Result;
 using TacticsBoard.InGame.Team;
 using TacticsBoard.InGame.Utility;
 using UnityEngine;
@@ -60,6 +61,7 @@ namespace TacticsBoard.InGame
             builder.Register<MyTurnState>(Lifetime.Transient);
             builder.Register<OpponentTurnState>(Lifetime.Transient);
             builder.Register<ReflectionTurnState>(Lifetime.Transient);
+            builder.Register<GameResultState>(Lifetime.Transient);
             
             builder.Register<MyTurnStateModel>(Lifetime.Singleton);
             
@@ -108,6 +110,7 @@ namespace TacticsBoard.InGame
             builder.RegisterComponent(_boardView);
             builder.RegisterComponent(_boardTapHandler);
 
+            builder.Register<InGameCommonModel>(Lifetime.Singleton);
             builder.Register<BoardModel>(Lifetime.Singleton);
             builder.Register<MyTeamModel>(Lifetime.Singleton);
             builder.Register<OpponentTeamModel>(Lifetime.Singleton);

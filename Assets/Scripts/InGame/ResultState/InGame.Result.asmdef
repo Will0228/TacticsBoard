@@ -1,0 +1,19 @@
+{
+    "name": "InGame.Result",
+    "rootNamespace": "",
+    "references": [
+        "GUID:12c5ba39464cbca498789f92d7bf6c51",
+        "GUID:602203a26778db7409b23ccc8af94a3e",
+        "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -30,6 +30,8 @@ namespace TacticsBoard.InGame.MyTurn
         {
             
         }
+
+        public void InitializedByState() => _model.ChangeSelectedCharacterIndex(0);
         
         public void ChangeSelectedCharacterIndex(int index) => _model.ChangeSelectedCharacterIndex(index);
         

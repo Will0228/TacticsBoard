@@ -1,4 +1,4 @@
-using TacticsBoard.InGame.Utility;
+using UnityEngine;
 using VContainer;
 
 namespace TacticsBoard.InGame.MyTurn
@@ -7,24 +7,20 @@ namespace TacticsBoard.InGame.MyTurn
     {
         private readonly ExecuteActionView _view;
         private readonly ExecuteActionModel _model;
-        private readonly OnlinePositionAdjustUtility _onlinePositionAdjustUtility;
+        
+        public Vector2Int NextPosition => _model.NextPosition;
+        public string CharacterId => _model.Target.Id;
 
         [Inject]
         public ExecuteActionPresenter(IObjectResolver resolver)
         {
             _view = resolver.Resolve<ExecuteActionView>();
             _model = resolver.Resolve<ExecuteActionModel>();
-            _onlinePositionAdjustUtility = resolver.Resolve<OnlinePositionAdjustUtility>();
         }
         
         public void MoveCharacter()
         {
-            var nextPosition = _model.NextPosition;
-            if (!_model.IsMyAction)
-            {
-                nextPosition = _onlinePositionAdjustUtility.GetReversePosition(nextPosition);
-            }
-            _view.MoveCharacter(_model.Target, nextPosition);
+            _view.MoveCharacter(_model.Target, _model.NextPosition);
         }
     }
 }

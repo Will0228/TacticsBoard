@@ -16,6 +16,7 @@ namespace TacticsBoard.InGame.MyTurn
     {
         private readonly TurnManager _turnManager;
         private readonly MyTurnStateModel _model;
+        private readonly InGameCommonModel _commonModel;
         private readonly List<InGamePhaseControllerBase> _controllerQueue = new();
         
         private int _currentPhaseIndex;
@@ -27,6 +28,7 @@ namespace TacticsBoard.InGame.MyTurn
         {
             _turnManager = resolver.Resolve<TurnManager>();
             _model = resolver.Resolve<MyTurnStateModel>();
+            _commonModel = resolver.Resolve<InGameCommonModel>();
             _controllerQueue.Add(resolver.Resolve<DrawPhaseController>());
             _controllerQueue.Add(resolver.Resolve<SelectActionPhaseController>());
             _controllerQueue.Add(resolver.Resolve<SelectApplyEffectPhaseController>());
@@ -57,6 +59,7 @@ namespace TacticsBoard.InGame.MyTurn
         protected override UniTask EnterAsync()
         {
             Debug.LogWarning("あなたのターンです");
+            _commonModel.SetIsMyTurn(true);
             SetNextPhase(0);
             return UniTask.CompletedTask;
         }

@@ -33,9 +33,10 @@ namespace TacticsBoard.InGame.MyTurn
         
         public override void Initialize(bool isFirstTransition)
         {
+            _navigationPresenter.InitializedByState();
+            _navigationPresenter.SetActive(true);
             _boardPresenter.ChangeMaterialType(false);
             ReflectionMovableArea();
-            _navigationPresenter.SetActive(true);
         }
 
         public override void ManualUpdate(float deltaTime)
