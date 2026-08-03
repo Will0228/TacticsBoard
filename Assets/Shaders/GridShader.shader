@@ -4,6 +4,7 @@ Shader "Custom/GridShader"
     {
         _MainTex ("Texture", 2D) = "white" {}
         _MainColor ("Main Color", Color) = (1,1,1,1)
+        _GridLineColor ("Grid Line Color", Color) = (0,0,0,1)
         _GridCount ("Grid Count", Integer) = 10
         _EdgeThickness ("Edge Thickness", Range(0.01, 0.1)) = 0.01
         _NormalGridThickness ("Normal Grid Thickness", Range(0.01, 0.1)) = 0.05
@@ -50,6 +51,7 @@ Shader "Custom/GridShader"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainColor;
+                float4 _GridLineColor;
                 int _GridCount;
                 float _EdgeThickness;
                 float _NormalGridThickness;
@@ -95,10 +97,9 @@ Shader "Custom/GridShader"
                 float2 f = frac(gridUV);
                 bool isGrid = IsGridLine(input.uv, f);
 
-                // グリッド線上であればどの条件でも黒色
                 if (isGrid)
                 {
-                    return half4(0, 0, 0, 1);
+                    return _GridLineColor;
                 }
 
                 // 通常の場合はベースの色を塗る
