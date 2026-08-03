@@ -1,23 +1,29 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using InGame.MyTurn.DrawPhase;
 using R3;
+using TacticsBoard.Common;
 using TacticsBoard.Core;
 using TacticsBoard.InGame.Base;
 using TacticsBoard.InGame.Common;
 using TacticsBoard.InGame.GameSettingManager;
-using UnityEngine;
 using VContainer;
 
 namespace TacticsBoard.InGame.MyTurn
 {
     public sealed class MyTurnState : TickableStateBase
     {
+        private const string MY_TURN_DIRECTION_PREFAB_KEY = "InGame_StartPlayerTurnDirection";
+        private const string MY_TURN_DIRECTION_TEXT = "Your Turn";
+        
+        private readonly IObjectResolver _resolver;
         private readonly TurnManager _turnManager;
         private readonly MyTurnStateModel _model;
         private readonly InGameCommonModel _commonModel;
         private readonly List<InGamePhaseControllerBase> _controllerQueue = new();
+        private readonly IAddressableAssetLoader  _assetLoader;
         
         private int _currentPhaseIndex;
         
@@ -26,9 +32,12 @@ namespace TacticsBoard.InGame.MyTurn
         [Inject]
         public MyTurnState(IObjectResolver resolver) : base(resolver)
         {
+            _resolver = resolver;
             _turnManager = resolver.Resolve<TurnManager>();
             _model = resolver.Resolve<MyTurnStateModel>();
             _commonModel = resolver.Resolve<InGameCommonModel>();
+            _assetLoader = resolver.Resolve<IAddressableAssetLoader>();
+            
             _controllerQueue.Add(resolver.Resolve<DrawPhaseController>());
             _controllerQueue.Add(resolver.Resolve<SelectActionPhaseController>());
             _controllerQueue.Add(resolver.Resolve<SelectApplyEffectPhaseController>());
@@ -56,12 +65,21 @@ namespace TacticsBoard.InGame.MyTurn
             }
         }
 
-        protected override UniTask EnterAsync()
+        protected override async UniTask EnterAsync()
         {
-            Debug.LogWarning("あなたのターンです");
+            using IObjectResolver uiScope = _resolver.CreateScope(builder =>
+            {
+                builder.Register<StartPlayerTurnDirectionPresenter>(Lifetime.Scoped);
+            });
+
+            var prefab = await _assetLoader.InstantiateAssetAsync(MY_TURN_DIRECTION_PREFAB_KEY, CancellationToken.None);
+            var presenter = uiScope.Resolve<StartPlayerTurnDirectionPresenter>();
+            presenter.Inject(prefab.GetComponent<StartPlayerTurnDirectionView>());
+            await presenter.FireActionAsync(MY_TURN_DIRECTION_TEXT);
+            presenter.ManualDestroy();
+            
             _commonModel.SetIsMyTurn(true);
             SetNextPhase(0);
-            return UniTask.CompletedTask;
         }
 
         private void SetNextPhase(int targetIndex, bool isNextPhase = true)
